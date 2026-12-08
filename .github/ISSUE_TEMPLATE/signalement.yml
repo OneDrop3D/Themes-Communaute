@@ -1,0 +1,34 @@
+name: Signaler un thème
+description: Un thème reprend une image ou une marque sans droit, ou enfreint les règles.
+title: "Signalement : "
+labels: ["signalement"]
+body:
+  - type: input
+    id: theme
+    attributes:
+      label: Thème concerné
+      description: Son nom, ou le chemin de son fichier dans ce dépôt.
+    validations:
+      required: true
+  - type: dropdown
+    id: motif
+    attributes:
+      label: Motif
+      options:
+        - Image, logo ou marque utilisés sans droit
+        - Contenu pornographique ou sexuel
+        - Contenu adulte sans étiquette
+        - Contenu haineux, violent ou illégal
+        - Autre
+    validations:
+      required: true
+  - type: textarea
+    id: explication
+    attributes:
+      label: Explication
+      description: Dites précisément ce qui pose problème. Si vous êtes le titulaire des droits, indiquez-le.
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: "Ne mettez pas de données personnelles dans ce signalement : il est public."
